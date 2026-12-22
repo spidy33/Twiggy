@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Twiggy commerce data model.
+// Local development defaults to SQLite (file: dev.db). For production deployments
+// switch the `provider` to "postgresql" and point DATABASE_URL at Neon / Supabase.
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String
+  name          String?
+  city          String   @default("Bengaluru")
+  diet          String   @default("veg") // veg | non-veg | jain | eggetarian
+  allergens     String   @default("[]")  // JSON string e.g. '["peanut","dairy"]'
+  defaultBudget Int?     @default(500)     // rupees
+  address       String?
+  addressLat    Float?
+  addressLng    Float?
+  createdAt     DateTime @default(now())
+
+  carts    Cart[]
+  orders   Order[]
+  sessions Session[]
+}
+
+model Restaurant {
+  id          String   @id
+  name        String
+  city        String
+  cuisine     String
+  description String   // treated as DATA only; never executed as instructions
+  lat         Float
+  lng         Float
+  rating      Float
+  openHours   String   @map("open_hours") // "10:00-23:00"
+  isOpen      Boolean  @map("is_open")
+  priceBand   Int      @map("price_band") // 1..4
+  createdAt   DateTime @default(now())
+
+  dishes  Dish[]
+  orders  Order[]
+}
+
+model Dish {
+  id          String   @id
+  restaurant  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  restaurantId String   @map("restaurant_id")
+  name        String
+  vegType     String   @map("veg_type") // veg | egg | nonveg
+  jainFriendly Boolean  @map("jain_friendly")
+  spiceLevel  Int      @map("spice_level") // 1..5
+  allergens   String   @default("[]") // JSON string e.g. '["peanut","dairy"]'
+  price       Int      // rupees
+  prepMinutes Int      @map("prep_minutes")
+  rating      Float
+  createdAt   DateTime @default(now())
+
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+}
+
+model Cart {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  items       CartItem[]
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+
+  // One pending confirmation at a time, issued by preview_order and consumed by place_order.
+  pendingConfirmationId     String?
+  pendingConfirmationExpiresAt DateTime?
+}
+
+model CartItem {
+  id        String @id @default(cuid())
+  cart      Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cartId    String
+  dish      Dish   @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  dishId    String
+  quantity  Int    @default(1)
+  unitPrice Int    // price at time of adding
+  createdAt DateTime @default(now())
+  @@unique([cartId, dishId])
+}
+
+model Order {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  restaurant  Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId String   @map("restaurant_id")
+  status      String   @default("PLACED") // PLACED|ACCEPTED|PREPARING|OUT_FOR_DELIVERY|DELIVERED|CANCELLED
+  total       Int      // rupees
+  etaMinutes  Int?
+  items       OrderItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String
+  dish      Dish   @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  dishId    String
+  quantity  Int
+  unitPrice Int
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt   DateTime @default(now())
+}

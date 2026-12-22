@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/index.ts", "use": "@vercel/node" },
+    { "src": "api/mcp.ts", "use": "@vercel/node" }
+  ],
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/mcp", "destination": "/api/mcp" }
+  ],
+  "env": {
+    "DATABASE_URL": "@twiggy_database_url",
+    "JWT_SECRET": "@twiggy_jwt_secret",
+    "CONFIRMATION_TTL_MINUTES": "10",
+    "LLM_PROVIDER": "gemini",
+    "GEMINI_API_KEY": "@twiggy_gemini_api_key",
+    "LLM_MODEL": "gemini-1.5-flash"
+  }
+}
