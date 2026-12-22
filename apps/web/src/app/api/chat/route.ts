@@ -1,6 +1,10 @@
 /**
  * Genie chat API — deterministic agent.
  *
+ * Auto-authenticates: if no bearer token is provided, it creates a fresh test
+ * user via POST /api/eval/token and uses that token internally. The frontend
+ * never needs to manage tokens manually.
+ *
  * Streams Server-Sent Events to the frontend. No LLM calls (deterministic),
  * so the Gemini API key is never consumed by the web chat. All guardrails are
  * enforced by the backend REST API.
@@ -37,22 +41,54 @@ async function verifyToken(token: string): Promise<{ userId: string; email: stri
   }
 }
 
+/** Auto-create a test user and return a bearer token. */
+async function getAutoToken(): Promise<string> {
+  const res = await fetch(`${BACKEND_URL}/api/eval/token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      diet: 'veg',
+      allergens: ['peanut'],
+      city: 'Bengaluru',
+      budget: 500,
+    }),
+  })
+  const data = await res.json()
+  if (!data.token) throw new Error('Failed to create test user')
+  return data.token
+}
+
+async function resolveToken(
+  providedToken: string | null,
+): Promise<{ token: string; userId: string; email: string }> {
+  // If a valid token was provided, use it.
+  if (providedToken) {
+    const payload = await verifyToken(providedToken)
+    if (payload) {
+      return { token: providedToken, userId: payload.userId, email: payload.email }
+    }
+  }
+  // Otherwise auto-create a test user.
+  const token = await getAutoToken()
+  const payload = await verifyToken(token)
+  if (!payload) throw new Error('Auto token verification failed')
+  return { token, userId: payload.userId, email: payload.email }
+}
+
 export async function POST(req: Request): Promise<Response> {
   const authHeader = req.headers.get('authorization')
-  const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null
-  if (!token) {
-    return new Response(JSON.stringify({ error: 'Missing bearer token' }), {
-      status: 401,
-      headers: { 'Content-Type': 'application/json' },
-    })
-  }
+  const providedToken =
+    authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null
 
-  const payload = await verifyToken(token)
-  if (!payload) {
-    return new Response(JSON.stringify({ error: 'Invalid token' }), {
-      status: 401,
-      headers: { 'Content-Type': 'application/json' },
-    })
+  let token: string
+  try {
+    const resolved = await resolveToken(providedToken)
+    token = resolved.token
+  } catch (err) {
+    return new Response(
+      JSON.stringify({ error: 'Authentication failed: ' + String(err) }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } },
+    )
   }
 
   const body = (await req.json().catch(() => ({}))) as { message?: string }
@@ -73,13 +109,7 @@ export async function POST(req: Request): Promise<Response> {
         const vague =
           containsAny(message, ['something nice', 'make it two']) &&
           !containsAny(message, [
-            'biryani',
-            'paneer',
-            'dessert',
-            'chicken',
-            'dinner',
-            'spicy',
-            'lunch',
+            'biryani', 'paneer', 'dessert', 'chicken', 'dinner', 'spicy', 'lunch',
           ])
         if (vague) {
           sendEvent(controller, {
@@ -93,7 +123,7 @@ export async function POST(req: Request): Promise<Response> {
 
         // ---- Search restaurants ----
         const searchUrl = new URL(`${BACKEND_URL}/api/restaurants`)
-        searchUrl.searchParams.set('city', 'Bengaluru') // TODO: use user city from profile
+        searchUrl.searchParams.set('city', 'Bengaluru')
         searchUrl.searchParams.set('openOnly', 'true')
         searchUrl.searchParams.set('veg', 'true')
 
@@ -202,9 +232,7 @@ export async function POST(req: Request): Promise<Response> {
         if (!previewData.ok || !previewData.confirmationId) {
           sendEvent(controller, {
             type: 'text',
-            text:
-              previewData.message ||
-              "Sorry, I couldn't prepare your order preview.",
+            text: previewData.message || "Sorry, I couldn't prepare your order preview.",
           })
           sendEvent(controller, { type: 'done' })
           controller.close()
