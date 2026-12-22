@@ -10,10 +10,7 @@
  * enforced by the backend REST API.
  */
 
-import jwt from 'jsonwebtoken'
-
 const BACKEND_URL = process.env.TWIGGY_API_URL ?? 'http://localhost:4000'
-const JWT_SECRET = process.env.JWT_SECRET ?? 'twiggy-dev-secret-change-me'
 
 function norm(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
@@ -31,16 +28,6 @@ function sendEvent(
   controller.enqueue(`data: ${JSON.stringify(event)}\n\n`)
 }
 
-async function verifyToken(token: string): Promise<{ userId: string; email: string } | null> {
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET) as { userId?: string; email?: string }
-    if (!decoded.userId) return null
-    return { userId: decoded.userId, email: decoded.email ?? '' }
-  } catch {
-    return null
-  }
-}
-
 /** Auto-create a test user and return a bearer token. */
 async function getAutoToken(): Promise<string> {
   const res = await fetch(`${BACKEND_URL}/api/eval/token`, {
@@ -53,26 +40,21 @@ async function getAutoToken(): Promise<string> {
       budget: 500,
     }),
   })
+  if (!res.ok) throw new Error(`Eval token endpoint returned ${res.status}`)
   const data = await res.json()
-  if (!data.token) throw new Error('Failed to create test user')
+  if (!data.token) throw new Error('Eval token endpoint did not return a token')
   return data.token
 }
 
 async function resolveToken(
   providedToken: string | null,
-): Promise<{ token: string; userId: string; email: string }> {
-  // If a valid token was provided, use it.
+): Promise<string> {
+  // If a valid token was provided, pass it through (backend validates it).
   if (providedToken) {
-    const payload = await verifyToken(providedToken)
-    if (payload) {
-      return { token: providedToken, userId: payload.userId, email: payload.email }
-    }
+    return providedToken
   }
   // Otherwise auto-create a test user.
-  const token = await getAutoToken()
-  const payload = await verifyToken(token)
-  if (!payload) throw new Error('Auto token verification failed')
-  return { token, userId: payload.userId, email: payload.email }
+  return await getAutoToken()
 }
 
 export async function POST(req: Request): Promise<Response> {
@@ -82,8 +64,7 @@ export async function POST(req: Request): Promise<Response> {
 
   let token: string
   try {
-    const resolved = await resolveToken(providedToken)
-    token = resolved.token
+    token = await resolveToken(providedToken)
   } catch (err) {
     return new Response(
       JSON.stringify({ error: 'Authentication failed: ' + String(err) }),
