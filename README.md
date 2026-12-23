@@ -88,7 +88,27 @@ npx tsx src/eval/run.ts
 ```
 
 Results are written to `evals/results.json`. See the EVAL section in
-`ARCHITECTURE.md` for the latest numbers.
+`ARCHITECTURE.md` for the latest numbers. (The eval runner uses the
+deterministic agent so it never consumes Gemini quota.)
+
+## Gemini-Powered Web Genie
+
+The web chat (`apps/web/src/app/api/chat/route.ts`) uses Gemini
+(`gemini-3.5-flash-lite`, with `gemini-3.5-flash` fallback) with `GEMINI_API_KEY`
+kept server-side only. For each request it:
+
+1. Reads the user's profile and real coordinates from `/api/me`
+   (`POST /api/eval/token` accepts optional `address`, `lat`, `lng`).
+2. Searches open restaurants near that location and ranks by distance / ETA.
+3. Filters every dish through code-enforced diet, allergen, and budget
+   guardrails **before** Gemini sees the catalog (the model cannot bypass them).
+4. Streams a grounded, natural-language reply plus selectable restaurant and
+   dish cards **with photos** directly in the same chat window, followed by
+   add-to-cart, `preview_order`, and `place_order`.
+
+Curated restaurant/food photo URLs live in `src/shared/photos.ts` and are
+returned by `/api/restaurants`, `/api/restaurants/:id/menu`, and `/api/cart`.
+If Gemini is unavailable, the chat falls back to the deterministic ranker.
 
 ## Deployment (Vercel)
 

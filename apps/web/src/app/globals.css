@@ -210,3 +210,31 @@ input, select, textarea {
 .tracker-bar {
   @apply h-2 rounded-full;
 }
+
+.restaurant-card {
+  @apply bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col;
+}
+
+.restaurant-photo {
+  @apply w-full h-40 object-cover bg-surface-container;
+}
+
+.photo-badge {
+  @apply inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm shadow-sm;
+}
+
+.dish-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm;
+}
+
+.dish-option {
+  @apply bg-surface-container-low rounded-lg border border-outline-variant overflow-hidden flex flex-col;
+}
+
+.dish-photo {
+  @apply w-full h-28 object-cover bg-surface-container;
+}
+
+.chat-input {
+  @apply flex items-center gap-gutter-sm;
+}

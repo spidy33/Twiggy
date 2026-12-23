@@ -119,8 +119,11 @@ async function handleEvalToken(
     allergens?: unknown
     city?: string
     budget?: number
+    address?: string
+    lat?: number
+    lng?: number
   } | null
-  const { diet, allergens, city, budget } = body ?? {}
+  const { diet, allergens, city, budget, address, lat, lng } = body ?? {}
 
   const validDiets = ['veg', 'non-veg', 'nonveg', 'jain', 'eggetarian']
   if (!diet || !validDiets.includes(diet)) {
@@ -149,7 +152,9 @@ async function handleEvalToken(
       diet: normalizedDiet,
       allergens: JSON.stringify(allergens ?? []),
       defaultBudget: typeof budget === 'number' ? budget : 500,
-      address: '',
+      address: typeof address === 'string' ? address : '',
+      addressLat: typeof lat === 'number' && Number.isFinite(lat) ? lat : null,
+      addressLng: typeof lng === 'number' && Number.isFinite(lng) ? lng : null,
     },
   })
 
@@ -157,7 +162,7 @@ async function handleEvalToken(
   return send(res, 200, {
     token,
     userId: user.id,
-    profile: { diet, allergens, city, budget },
+    profile: { diet, allergens, city, budget, address, lat, lng },
   })
 }
 

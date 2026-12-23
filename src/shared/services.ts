@@ -17,7 +17,9 @@ import {
   travelMinutes,
   userLocation,
   cityCentre,
+  haversineKm,
 } from './geo'
+import { restaurantPhoto, dishPhoto } from './photos'
 
 export type AuthedUser = {
   id: string
@@ -186,6 +188,8 @@ export interface RestaurantResult {
   etaMinutes: number
   travelMinutes: number
   dishCount: number
+  distanceKm: number
+  photoUrl: string
 }
 
 export async function searchRestaurants(
@@ -232,6 +236,7 @@ export async function searchRestaurants(
     })
     const prep = fastest?.prepMinutes ?? 20
     const travel = travelMinutes(r.lat, r.lng, loc.lat, loc.lng)
+    const distanceKm = Number(haversineKm(r.lat, r.lng, loc.lat, loc.lng).toFixed(1))
     const eta = etaMinutes(prep, travel)
     if (filters.maxETA !== undefined && eta > filters.maxETA) continue
     results.push({
@@ -249,6 +254,8 @@ export async function searchRestaurants(
       etaMinutes: eta,
       travelMinutes: travel,
       dishCount: r._count.dishes,
+      distanceKm,
+      photoUrl: restaurantPhoto(r),
     })
   }
   return results
@@ -268,6 +275,7 @@ export interface MenuItem {
   price: number
   prepMinutes: number
   rating: number
+  photoUrl: string
 }
 
 export async function getMenu(restaurantId: string): Promise<{
@@ -276,7 +284,7 @@ export async function getMenu(restaurantId: string): Promise<{
 }> {
   const restaurant = await prisma.restaurant.findUnique({
     where: { id: restaurantId },
-    select: { id: true, name: true, isOpen: true },
+    select: { id: true, name: true, isOpen: true, cuisine: true },
   })
   if (!restaurant) throw new ServiceError('not_found', 'Restaurant not found', 404)
 
@@ -301,6 +309,7 @@ export async function getMenu(restaurantId: string): Promise<{
       price: d.price,
       prepMinutes: d.prepMinutes,
       rating: d.rating,
+      photoUrl: dishPhoto({ id: d.id, name: d.name }, restaurant.cuisine),
     })),
   }
 }
@@ -329,6 +338,7 @@ export interface CartSummary {
     prepMinutes: number
     restaurantId: string
     restaurantName: string
+    photoUrl: string
   }[]
 }
 
@@ -392,7 +402,22 @@ export async function addToCart(
     })
   }
 
-  return viewCart(user)
+  const summary = await viewCart(user)
+  return {
+    ...summary,
+    added: {
+      id: dish.id,
+      name: dish.name,
+      vegType: dish.vegType,
+      jainFriendly: dish.jainFriendly,
+      spiceLevel: dish.spiceLevel,
+      allergens: parseAllergens(dish.allergens as string | null),
+      price: dish.price,
+      prepMinutes: dish.prepMinutes,
+      rating: dish.rating,
+      photoUrl: dishPhoto({ id: dish.id, name: dish.name }, dish.restaurant.cuisine),
+    },
+  }
 }
 
 export async function viewCart(user: AuthedUser): Promise<{
@@ -426,6 +451,10 @@ export async function viewCart(user: AuthedUser): Promise<{
         prepMinutes: i.dish.prepMinutes,
         restaurantId: i.dish.restaurantId,
         restaurantName: i.dish.restaurant.name,
+        photoUrl: dishPhoto(
+          { id: i.dishId, name: i.dish.name },
+          i.dish.restaurant.cuisine,
+        ),
       })),
     },
   }
