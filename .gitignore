@@ -12,3 +12,6 @@ coverage/
 .turbo/
 .next/
 out/
+
+.vercel
+.env*

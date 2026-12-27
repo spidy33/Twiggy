@@ -313,8 +313,9 @@ async function handleCartAdd(
     return send(res, 200, { cart, added })
   } catch (err) {
     if (err instanceof ServiceError) {
-      return send(res, err.status, { error: err.message })
+      return send(res, err.status, { error: err.message, reason: err.code })
     }
+    console.error('add_to_cart error:', err)
     return send(res, 500, { error: 'Failed to add to cart' })
   }
 }
@@ -341,7 +342,7 @@ async function handleOrdersPreview(
     return send(res, 200, preview)
   } catch (err) {
     if (err instanceof ServiceError) {
-      return send(res, err.status, { error: err.message })
+      return send(res, err.status, { error: err.message, reason: err.code })
     }
     return send(res, 500, { error: 'Preview failed' })
   }
@@ -362,7 +363,7 @@ async function handleOrdersPlace(
     return send(res, 200, order)
   } catch (err) {
     if (err instanceof ServiceError) {
-      return send(res, err.status, { error: err.message })
+      return send(res, err.status, { error: err.message, reason: err.code })
     }
     return send(res, 500, { error: 'Place order failed' })
   }

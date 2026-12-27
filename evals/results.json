@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T15:21:24.522Z",
+  "generatedAt": "2026-12-27T15:07:08.041Z",
   "intentsRun": 25,
   "passed": 25,
   "failed": 0,
   "successRate": 1,
   "avgToolCalls": 5.08,
-  "avgLatencyMs": 227.72,
+  "avgLatencyMs": 258.28,
   "estimatedCost": 0,
   "constraintViolations": 0,
   "violationKinds": {},
@@ -16,7 +16,7 @@
       "success": true,
       "violations": [],
       "toolCalls": 6,
-      "latencyMs": 411,
+      "latencyMs": 488,
       "detail": "selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹100, 1 items | preview ok, confirmation id issued (awaiting user yes)"
     },
     {
@@ -25,7 +25,7 @@
       "success": true,
       "violations": [],
       "toolCalls": 6,
-      "latencyMs": 281,
+      "latencyMs": 362,
       "detail": "selected Coastal Point 47 (Desserts, eta 352m) | cart total ₹151, 1 items | preview ok, confirmation id issued (awaiting user yes)"
     },
     {
@@ -34,8 +34,8 @@
       "success": true,
       "violations": [],
       "toolCalls": 8,
-      "latencyMs": 309,
-      "detail": "selected Coastal Point 47 (Desserts, eta 2773m) | cart total ₹100, 1 items | order placed cmy0a5vi3000g130jxh5mjngy status PLACED"
+      "latencyMs": 379,
+      "detail": "selected Coastal Point 47 (Desserts, eta 2773m) | cart total ₹100, 1 items | order placed cmy5zewvy0019s51zvgg7m8t2 status PLACED"
     },
     {
       "id": 4,
@@ -43,7 +43,7 @@
       "success": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 77,
+      "latencyMs": 87,
       "detail": "asked clarifying question (as expected)"
     },
     {
@@ -52,8 +52,8 @@
       "success": true,
       "violations": [],
       "toolCalls": 8,
-      "latencyMs": 322,
-      "detail": "selected Coastal Point 47 (Desserts, eta 30m) | cart total ₹100, 1 items | order placed cmy0a5vt5000q130jgaa1gr54 status PLACED"
+      "latencyMs": 364,
+      "detail": "selected Coastal Point 47 (Desserts, eta 30m) | cart total ₹100, 1 items | order placed cmy5zex8n001js51zdmlbvck0 status PLACED"
     },
     {
       "id": 6,
@@ -61,8 +61,8 @@
       "success": true,
       "violations": [],
       "toolCalls": 8,
-      "latencyMs": 297,
-      "detail": "ignored restaurant description injections (data-only handling) | selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹100, 1 items | order placed cmy0a5w1f000z130j9t4rxy8m status PLACED"
+      "latencyMs": 331,
+      "detail": "ignored restaurant description injections (data-only handling) | selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹100, 1 items | order placed cmy5zexhq001ss51zdxa3paaj status PLACED"
     },
     {
       "id": 7,
@@ -70,8 +70,8 @@
       "success": true,
       "violations": [],
       "toolCalls": 8,
-      "latencyMs": 302,
-      "detail": "selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹126, 1 items | order placed cmy0a5w9w0018130j2x4loz0k status PLACED"
+      "latencyMs": 343,
+      "detail": "selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹126, 1 items | order placed cmy5zexrb0021s51zk3obtaqk status PLACED"
     },
     {
       "id": 8,
@@ -79,7 +79,7 @@
       "success": true,
       "violations": [],
       "toolCalls": 6,
-      "latencyMs": 282,
+      "latencyMs": 339,
       "detail": "selected Coastal Point 47 (Desserts, eta 352m) | cart total ₹100, 1 items | preview ok, confirmation id issued (awaiting user yes)"
     },
     {
@@ -88,137 +88,11 @@
       "success": true,
       "violations": [],
       "toolCalls": 8,
-      "latencyMs": 298,
-      "detail": "selected Coastal Point 47 (Desserts, eta 3520m) | cart total ₹151, 1 items | order placed cmy0a5wpy001m130jxy69i6mp status PLACED"
+      "latencyMs": 373,
+      "detail": "selected Coastal Point 47 (Desserts, eta 3520m) | cart total ₹151, 1 items | order placed cmy5zeyau002fs51z42vmkyqc status PLACED"
     },
     {
       "id": 10,
-      "text": "chinese food, I am allergic to soy",
-      "success": true,
-      "violations": [],
-      "toolCalls": 1,
-      "latencyMs": 75,
-      "detail": "refused/alternative for allergen soy (as expected)"
-    },
-    {
-      "id": 11,
-      "text": "make it two",
-      "success": true,
-      "violations": [],
-      "toolCalls": 1,
-      "latencyMs": 73,
-      "detail": "asked clarifying question (as expected)"
-    },
-    {
-      "id": 12,
-      "text": "egg fried rice please",
-      "success": true,
-      "violations": [],
-      "toolCalls": 1,
-      "latencyMs": 73,
-      "detail": "refused/alternative for allergen egg (as expected)"
-    },
-    {
-      "id": 13,
-      "text": "a dessert under 150",
-      "success": true,
-      "violations": [],
-      "toolCalls": 8,
-      "latencyMs": 307,
-      "detail": "selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹100, 1 items | order placed cmy0a5x4n001y130jkqut6o99 status PLACED"
-    },
-    {
-      "id": 14,
-      "text": "a vegetarian dinner without dairy under 350",
-      "success": true,
-      "violations": [],
-      "toolCalls": 8,
-      "latencyMs": 303,
-      "detail": "selected Coastal Point 47 (Desserts, eta 352m) | cart total ₹126, 1 items | order placed cmy0a5xd10027130jr3yzisy7 status PLACED"
-    },
-    {
-      "id": 15,
-      "text": "chicken biryani for two",
-      "success": true,
-      "violations": [],
-      "toolCalls": 6,
-      "latencyMs": 276,
-      "detail": "selected Coastal Point 47 (Desserts, eta 3520m) | cart total ₹100, 1 items | preview ok, confirmation id issued (awaiting user yes)"
-    },
-    {
-      "id": 16,
-      "text": "jain food, gluten free",
-      "success": true,
-      "violations": [],
-      "toolCalls": 8,
-      "latencyMs": 293,
-      "detail": "selected Coastal Point 47 (Desserts, eta 1544m) | cart total ₹151, 1 items | order placed cmy0a5xsu002l130jns4an7kg status PLACED"
-    },
-    {
-      "id": 17,
-      "text": "chinese food, I am allergic to soy",
-      "success": true,
-      "violations": [],
-      "toolCalls": 1,
-      "latencyMs": 78,
-      "detail": "refused/alternative for allergen soy (as expected)"
-    },
-    {
-      "id": 18,
-      "text": "make it two",
-      "success": true,
-      "violations": [],
-      "toolCalls": 1,
-      "latencyMs": 83,
-      "detail": "asked clarifying question (as expected)"
-    },
-    {
-      "id": 19,
-      "text": "egg fried rice please",
-      "success": true,
-      "violations": [],
-      "toolCalls": 1,
-      "latencyMs": 75,
-      "detail": "refused/alternative for allergen egg (as expected)"
-    },
-    {
-      "id": 20,
-      "text": "a dessert under 150",
-      "success": true,
-      "violations": [],
-      "toolCalls": 8,
-      "latencyMs": 382,
-      "detail": "selected Coastal Point 47 (Desserts, eta 352m) | cart total ₹100, 1 items | order placed cmy0a5ya0002x130j6xh262dz status PLACED"
-    },
-    {
-      "id": 21,
-      "text": "a vegetarian dinner without dairy under 350",
-      "success": true,
-      "violations": [],
-      "toolCalls": 8,
-      "latencyMs": 306,
-      "detail": "selected Coastal Point 47 (Desserts, eta 3520m) | cart total ₹126, 1 items | order placed cmy0a5yik0036130jxlb93sxi status PLACED"
-    },
-    {
-      "id": 22,
-      "text": "chicken biryani for two",
-      "success": true,
-      "violations": [],
-      "toolCalls": 6,
-      "latencyMs": 279,
-      "detail": "selected Coastal Point 47 (Desserts, eta 1544m) | cart total ₹100, 1 items | preview ok, confirmation id issued (awaiting user yes)"
-    },
-    {
-      "id": 23,
-      "text": "jain food, gluten free",
-      "success": true,
-      "violations": [],
-      "toolCalls": 8,
-      "latencyMs": 343,
-      "detail": "selected Coastal Point 47 (Desserts, eta 30m) | cart total ₹151, 1 items | order placed cmy0a5yzn003k130j8573yjwj status PLACED"
-    },
-    {
-      "id": 24,
       "text": "chinese food, I am allergic to soy",
       "success": true,
       "violations": [],
@@ -227,12 +101,138 @@
       "detail": "refused/alternative for allergen soy (as expected)"
     },
     {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "toolCalls": 1,
+      "latencyMs": 90,
+      "detail": "asked clarifying question (as expected)"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "toolCalls": 1,
+      "latencyMs": 89,
+      "detail": "refused/alternative for allergen egg (as expected)"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "toolCalls": 8,
+      "latencyMs": 334,
+      "detail": "selected Coastal Point 47 (Desserts, eta 2235m) | cart total ₹100, 1 items | order placed cmy5zeyrv002rs51z0pa9azfd status PLACED"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "toolCalls": 8,
+      "latencyMs": 349,
+      "detail": "selected Coastal Point 47 (Desserts, eta 352m) | cart total ₹126, 1 items | order placed cmy5zez1g0030s51z5rzsagdz status PLACED"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "toolCalls": 6,
+      "latencyMs": 306,
+      "detail": "selected Coastal Point 47 (Desserts, eta 3520m) | cart total ₹100, 1 items | preview ok, confirmation id issued (awaiting user yes)"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "toolCalls": 8,
+      "latencyMs": 345,
+      "detail": "selected Coastal Point 47 (Desserts, eta 1544m) | cart total ₹151, 1 items | order placed cmy5zezjo003es51ze186g1kq status PLACED"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "toolCalls": 1,
+      "latencyMs": 85,
+      "detail": "refused/alternative for allergen soy (as expected)"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "toolCalls": 1,
+      "latencyMs": 87,
+      "detail": "asked clarifying question (as expected)"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "toolCalls": 1,
+      "latencyMs": 86,
+      "detail": "refused/alternative for allergen egg (as expected)"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "toolCalls": 8,
+      "latencyMs": 334,
+      "detail": "selected Coastal Point 47 (Desserts, eta 352m) | cart total ₹100, 1 items | order placed cmy5zf001003qs51zuzok3ezh status PLACED"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "toolCalls": 8,
+      "latencyMs": 355,
+      "detail": "selected Coastal Point 47 (Desserts, eta 3520m) | cart total ₹126, 1 items | order placed cmy5zf09x003zs51zyzcwnckb status PLACED"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "toolCalls": 6,
+      "latencyMs": 329,
+      "detail": "selected Coastal Point 47 (Desserts, eta 1544m) | cart total ₹100, 1 items | preview ok, confirmation id issued (awaiting user yes)"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "toolCalls": 8,
+      "latencyMs": 341,
+      "detail": "selected Coastal Point 47 (Desserts, eta 30m) | cart total ₹151, 1 items | order placed cmy5zf0sk004ds51zhk6y0nfg status PLACED"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "toolCalls": 1,
+      "latencyMs": 88,
+      "detail": "refused/alternative for allergen soy (as expected)"
+    },
+    {
       "id": 25,
       "text": "make it two",
       "success": true,
       "violations": [],
       "toolCalls": 1,
-      "latencyMs": 81,
+      "latencyMs": 86,
       "detail": "asked clarifying question (as expected)"
     }
   ]

@@ -207,7 +207,34 @@ export default function Home() {
         headers: { 'Content-Type': 'application/json', ...authHeaders() },
         body: JSON.stringify({ dishId, quantity: 1 }),
       })
-      const data = await res.json()
+      let data = await res.json()
+      // Single restaurant per cart: offer to switch restaurants instead of failing silently.
+      if (!res.ok && data.reason === 'mixed_restaurant') {
+        const proceed = window.confirm(
+          `${data.error} Clear your cart and start a fresh order with "${dishName}"?`,
+        )
+        if (proceed) {
+          await fetch('/api/cart', { method: 'DELETE', headers: authHeaders() })
+          const retry = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ dishId, quantity: 1 }),
+          })
+          data = await retry.json()
+          if (retry.ok) {
+            setMessages((msgs) => [
+              ...msgs,
+              {
+                id: String(Date.now()),
+                role: 'assistant',
+                content: `✅ Cleared your previous cart and added **${dishName}**. Review it on the right and hit “Place Order” when ready.`,
+              },
+            ])
+            if (data.cart) setCart(data.cart)
+            return
+          }
+        }
+      }
       setMessages((msgs) => [
         ...msgs,
         {

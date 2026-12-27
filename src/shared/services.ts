@@ -376,7 +376,7 @@ export async function addToCart(
   // Single restaurant per cart.
   const existing = await prisma.cartItem.findMany({
     where: { cartId: cart.id },
-    include: { dish: true },
+    include: { dish: { include: { restaurant: true } } },
   })
   if (existing.length > 0 && existing[0].dish.restaurantId !== dish.restaurantId) {
     throw new ServiceError(
